@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivory Consulting - Pitch Deck Officiel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURATION GLOBALE --- */
+        :root {
+            --navy: #0B162C;
+            --gold: #D4AF37;
+            --cream: #FFF8E7;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--navy);
+            color: var(--white);
+            overflow: hidden;
+            margin: 0;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* --- LOGO FIXE EN HAUT À DROITE --- */
+        .logo-fixed {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 90px;
+            height: auto;
+            z-index: 100;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- NAVIGATION & STRUCTURE --- */
+        .slide {
+            display: none;
+            height: 100vh; width: 100vw;
+            padding: 2rem;
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide.active { display: flex; opacity: 1; transform: scale(1); z-index: 10; }
+
+        /* --- CARTES PREMIUM FOND BEIGE --- */
+        .card-light {
+            background: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 100%);
+            border: 1px solid #D4AF37;
+            border-radius: 1.25rem;
+            padding: 2rem;
+            color: #0B162C;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- TEXTURE BOIS ACACIA RÉEL (CSS) --- */
+        .wood-acacia {
+            background: 
+                linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)),
+                url('https://www.transparenttextures.com/patterns/wood-pattern.png'),
+                linear-gradient(135deg, #8B4513 0%, #5D2906 100%);
+            background-color: #6D4C41;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 25px 60px rgba(0,0,0,0.6);
+            border: 1px solid #4E342E;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-btn {
+            position: fixed;
+            bottom: 2rem; z-index: 50;
+            background: rgba(11, 22, 44, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #D4AF37;
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(8px);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .nav-btn:hover { background: #D4AF37; color: #0B162C; }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0; left: 0; height: 4px;
+            background: var(--gold);
+            transition: width 0.6s ease;
+            z-index: 50;
+        }
+
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 1s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nfc-zoom-effect { animation: pulse-zoom 5s infinite ease-in-out; }
+        @keyframes pulse-zoom {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.08) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGO FIXE (Visible sur toutes les slides sauf la 1 via JS) -->
+    <img id="fixed-logo-img" src="./présentation%20concours/ivory-logo.png" alt="Ivory Consulting" class="logo-fixed">
+
+    <!-- Progress Bar -->
+    <div id="progress" class="progress-bar" style="width: 14.28%;"></div>
+
+    <!-- Navigation -->
+    <button onclick="prevSlide()" class="nav-btn left-8">← Précédent</button>
+    <div class="fixed bottom-8 left-0 right-0 text-center text-xs font-semibold text-gold opacity-50 z-50 tracking-widest">
+        <span id="slide-indicator">1 / 7</span>
+    </div>
+    <button onclick="nextSlide()" class="nav-btn right-8">Suivant →</button>
+
+    <!-- ================= SLIDE 1: ACCUEIL ================= -->
+    <div class="slide active" id="slide-1">
+        <div class="z-10 text-center max-w-5xl">
+            <!-- Logo central pour l'impact de départ -->
+            <img src="./présentation%20concours/ivory-logo.png" alt="Ivory Logo" class="w-64 md:w-80 mx-auto mb-10 fade-in-up drop-shadow-2xl">
+            
+            <div class="mb-4 text-gold tracking-[0.4em] uppercase text-xs md:text-sm font-bold fade-in-up">
+                Prix ESS Générations Solidaires 2025
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 tracking-tighter fade-in-up text-white">
+                IVORY <span class="text-gold">CONSULTING</span>
+            </h1>
+            
+            <h2 class="text-2xl md:text-3xl font-light mb-12 fade-in-up text-gray-200">
+                Révéler le potentiel numérique des <span class="text-gold font-medium">TPE guadeloupéennes</span>
+            </h2>
+            
+            <p class="text-lg text-gray-400 italic fade-in-up">
+                "L'alliance de l'Humain, de la Tech et du Territoire."
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 2: PROBLÈME ================= -->
+    <div class="slide" id="slide-2">
+        <div class="flex flex-col md:flex-row w-full max-w-6xl gap-16 items-center">
+            <div class="w-full md:w-1/2 fade-in-up">
+                <h2 class="text-4xl md:text-6xl font-bold mb-10 text-gold font-serif">Le Paradoxe Local</h2>
+                <div class="space-y-10">
+                    <div class="flex items-center gap-8">
+                        <div class="text-7xl font-bold text-white">90%</div>
+                        <div class="text-gray-300 text-xl border-l-2 border-gold pl-6 font-medium italic">des clients utilisent Google avant d'acheter.</div>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <div class="text-7xl font-bold text-red-400">90%</div>
+                        <div class="text-gray-300 text-xl border-l-2 border-red-400 pl-6 font-medium italic">des TPE locales sont invisibles en ligne.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMARTPHONE DORÉ -->
+            <div class="w-full md:w-1/2 flex justify-center fade-in-up">
+                <div class="w-72 h-[560px] border-[8px] border-[#D4AF37] rounded-[3rem] p-4 flex flex-col items-center bg-[#050a14] relative shadow-[0_0_60px_rgba(212,175,55,0.2)]">
+                    <div class="absolute top-0 w-32 h-7 bg-[#0B162C] rounded-b-2xl z-20 shadow-inner"></div>
+                    <div class="w-full h-full flex flex-col justify-center items-center text-center">
+                        <div class="text-[#D4AF37] mb-6"><svg class="w-16 h-16 opacity-40 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></div>
+                        <p class="text-[#D4AF37] font-medium tracking-widest text-xs mb-4 uppercase">Recherche Google :</p>
+                        <div class="w-56 py-3 border border-[#D4AF37] rounded-full text-[#D4AF37] italic text-xs mb-10 font-bold">"Coiffeur Le Gosier"</div>
+                        <div class="space-y-4 w-full px-10">
+                            <div class="h-1.5 w-full bg-[#D4AF37] opacity-20 rounded-full"></div>
+                            <div class="h-1.5 w-3/4 bg-[#D4AF37] opacity-20 rounded-full mx-auto"></div>
+                        </div>
+                        <p class="mt-16 text-red-500 font-bold uppercase tracking-widest text-xs border border-red-900/50 px-6 py-3 rounded-lg bg-red-900/10">Aucun résultat trouvé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 3: SOLUTION ================= -->
+    <div class="slide" id="slide-3">
+        <h2 class="text-5xl font-bold mb-20 text-center fade-in-up">L'Approche <span class="text-gold italic">Neuro-Tech</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl w-full">
+            <div class="card-light fade-in-up flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-[#0B162C] rounded-2xl flex items-center justify-center mb-8 text-3xl shadow-lg text-gold">👁️</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase tracking-tighter">Visibilité</h3>
+                <p class="text-gray-700 text-sm leading-relaxed mb-6 font-semibold italic">Optimisation GMB, e-réputation et landing pages locales.</p>
+                <div class="text-[#997B1E] font-black text-xs uppercase tracking-widest">Pack Access dès 990€</div>
+            </div>
+            
+            <div class="card-light border-2 border-gold scale-105 shadow-2xl z-20 fade-in-up flex flex-col items-center text-center">
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-gold text-[#0B162C] text-[10px] px-6 py-1.5 rounded-full font-black uppercase tracking-widest">Innovation Phare</div>
+                <div class="w-20 h-20 bg-gold rounded-2xl flex items-center justify-center mb-8 text-4xl shadow-xl text-[#0B162C]">📱</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase tracking-tighter">NFC & Zéro Papier</h3>
+                <p class="text-gray-800 text-base leading-relaxed font-black italic">La carte de visite intelligente pour collecter des avis et contacts en 1 seconde.</p>
+            </div>
+
+            <div class="card-light fade-in-up flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-[#0B162C] rounded-2xl flex items-center justify-center mb-8 text-3xl shadow-lg text-gold">🧠</div>
+                <h3 class="text-2xl font-bold mb-4 uppercase tracking-tighter">Performance</h3>
+                <p class="text-gray-700 text-sm leading-relaxed mb-6 font-semibold italic">Automatisation IA et accompagnement en neuromanagement.</p>
+                <div class="text-[#997B1E] font-black text-xs uppercase tracking-widest">Audit 360° Inclus</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 4: INNOVATION & LIEN REGION ================= -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl md:text-5xl font-bold mb-20 text-center fade-in-up">Innovation & Territoire</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 w-full max-w-6xl items-center">
+            <div class="space-y-10 fade-in-up">
+                <div class="flex items-start gap-6 group">
+                    <div class="text-4xl p-4 bg-white/5 rounded-2xl border border-white/10">🤝</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gold mb-2">Inclusion Numérique</h3>
+                        <p class="text-gray-300 leading-relaxed italic">Démocratiser l'IA No-Code pour les commerçants locaux.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6 group">
+                    <div class="text-4xl p-4 bg-white/5 rounded-2xl border border-white/10">🏝️</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gold mb-2 font-serif">Impact Territorial</h3>
+                        <p class="text-gray-300 leading-relaxed italic">Revitaliser les centres-bourgs de Guadeloupe par le digital.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-light flex flex-col items-center justify-center text-center p-12 fade-in-up">
+                <div class="text-sm font-black text-[#997B1E] uppercase tracking-[0.3em] mb-4">Subvention Régionale</div>
+                <div class="text-8xl font-black text-[#0B162C] mb-2 leading-none scale-110 tracking-tighter">*80%</div>
+                <div class="text-2xl font-bold text-[#0B162C] mb-8 uppercase tracking-widest">Financé</div>
+                
+                <a href="https://www.regionguadeloupe.fr/actualites-et-agendas/toute-lactualite/detail/actualites/la-region-guadeloupe-accompagne-les-tpe-dans-leur-transition-numerique-et-digitale-avec-le-cheque-1/#_" target="_blank" class="bg-[#0B162C] text-gold hover:bg-white hover:text-[#0B162C] px-8 py-5 rounded-xl font-black text-lg transition-all shadow-xl flex items-center gap-3">
+                    <span>Dispositif Chèque TIC</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>
+                </a>
+                <p class="mt-6 text-[10px] text-gray-500 uppercase font-black italic tracking-tighter">*Accompagnement Ivory Consulting inclus</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 5: MODÈLE ÉCO ================= -->
+    <div class="slide" id="slide-5">
+        <h2 class="text-4xl md:text-5xl font-bold mb-20 fade-in-up">Modèle Économique</h2>
+        <div class="flex flex-col md:flex-row gap-8 w-full max-w-6xl px-4">
+            <div class="flex-1 card-light flex flex-col items-center justify-center fade-in-up">
+                <div class="text-[10px] font-black tracking-[0.4em] text-[#997B1E] mb-4 uppercase">Stratégie</div>
+                <div class="text-4xl font-black mb-6 text-[#D4AF37] font-serif">SETUP</div>
+                <p class="text-sm text-center text-gray-800 font-bold px-4 leading-relaxed italic">Audits Flash, Optimisation GMB & Supports NFC Premium.</p>
+            </div>
+            
+            <div class="flex-1 card-light flex flex-col items-center justify-center border-2 border-gold shadow-2xl fade-in-up">
+                <div class="text-[10px] font-black tracking-[0.4em] text-[#997B1E] mb-4 uppercase">Récurrence</div>
+                <div class="text-4xl font-black mb-6 text-[#D4AF37] font-serif">SUIVI</div>
+                <p class="text-sm text-center text-gray-800 font-bold px-4 italic leading-relaxed">Abonnements Maintenance & IA<br><span class="text-xl mt-3 block font-black">49€ - 190€ / mois</span></p>
+            </div>
+
+            <div class="flex-1 card-light flex flex-col items-center justify-center fade-in-up">
+                <div class="text-[10px] font-black tracking-[0.4em] text-[#997B1E] mb-4 uppercase">Croissance</div>
+                <div class="text-4xl font-black mb-6 text-[#D4AF37] font-serif">ATELIERS</div>
+                <p class="text-sm text-center text-gray-800 font-bold px-4 italic leading-relaxed">Formations collectives & Conférences Performance.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 6: CARTE NFC ================= -->
+    <div class="slide" id="slide-6">
+        <h2 class="text-4xl md:text-5xl font-bold mb-16 fade-in-up">Numérique <span class="text-green-500 italic font-serif">Responsable</span></h2>
+        
+        <div class="flex flex-col md:flex-row gap-20 items-center max-w-6xl w-full">
+            <div class="flex justify-center fade-in-up">
+                <div class="w-80 h-48 wood-acacia rounded-2xl relative shadow-2xl flex flex-col items-center justify-center nfc-zoom-effect cursor-pointer group">
+                    <!-- Utilisation du logo sur la carte bois -->
+                    <img src="./présentation%20concours/ivory-logo.png" alt="Logo sur carte" class="w-32 z-20 drop-shadow-xl brightness-110">
+                    <div class="z-20 text-[#f1d2a9] text-[0.6rem] font-black tracking-[0.4em] uppercase opacity-70 mt-3 italic">Connected Business</div>
+                    <div class="absolute bottom-5 right-6 z-20 text-white opacity-40">
+                         <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10 fade-in-up">
+                <div class="card-light border-l-8 border-green-600">
+                    <h3 class="text-2xl font-black text-[#0B162C] mb-3 uppercase tracking-tighter">🌿 Zéro Papier</h3>
+                    <p class="text-gray-700 font-bold italic leading-relaxed">Une seule carte en acacia durable remplace 2000 cartes jetables par an. Image premium et responsable.</p>
+                </div>
+                <div class="card-light border-l-8 border-blue-600">
+                    <h3 class="text-2xl font-black text-[#0B162C] mb-3 uppercase tracking-tighter">⚖️ QVT & IA</h3>
+                    <p class="text-gray-700 font-bold italic leading-relaxed">L'automatisation intelligente réduit la charge mentale des dirigeants pour plus de sérénité.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 7: CONCLUSION ================= -->
+    <div class="slide" id="slide-7">
+        <div class="z-10 text-center max-w-4xl flex flex-col items-center">
+            <img src="./présentation%20concours/ivory-logo.png" alt="Logo Final" class="w-32 mb-10 fade-in-up drop-shadow-xl">
+
+            <h2 class="text-5xl md:text-8xl font-black mb-12 fade-in-up text-white tracking-tighter">Révélons votre <br><span class="text-gold italic">potentiel.</span></h2>
+            
+            <div class="bg-white/5 backdrop-blur-3xl p-12 rounded-[2.5rem] border border-gold/30 shadow-2xl fade-in-up w-full max-w-2xl border-2">
+                <h3 class="text-2xl font-black text-gold mb-12 uppercase tracking-[0.3em]">Pourquoi nous soutenir ?</h3>
+                
+                <div class="grid grid-cols-2 gap-10 mb-14">
+                    <div class="text-left border-l border-gold/40 pl-6">
+                        <div class="text-white font-black text-xl mb-1 italic">Pérennité</div>
+                        <div class="text-gray-400 text-sm font-medium leading-tight">Structure opérationnelle basée au Gosier.</div>
+                    </div>
+                    <div class="text-left border-l border-gold/40 pl-6">
+                        <div class="text-white font-black text-xl mb-1 italic">Impact</div>
+                        <div class="text-gray-400 text-sm font-medium leading-tight">Soutien concret à l'économie de proximité.</div>
+                    </div>
+                </div>
+                
+                <a href="https://nadjeguehi.github.io/landing-ivory/" target="_blank" class="inline-flex items-center gap-4 bg-gold text-[#0B162C] px-12 py-5 rounded-2xl font-black text-xl uppercase tracking-widest transition-all hover:bg-white hover:scale-110 shadow-[0_0_50px_rgba(212,175,55,0.4)]">
+                    Soutenir Ivory Consulting
+                </a>
+            </div>
+
+            <div class="mt-20 opacity-40 text-[10px] font-black tracking-[0.6em] uppercase text-gold">
+                Ivory Consulting • Guadeloupe 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+        const progressBar = document.getElementById('progress');
+        const indicator = document.getElementById('slide-indicator');
+        const fixedLogo = document.getElementById('fixed-logo-img');
+
+        function updateUI() {
+            // Cacher toutes les slides
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            
+            // Afficher la slide actuelle
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+            
+            // Mise à jour de la barre de progression
+            if (progressBar) {
+                progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+            }
+            
+            // Mise à jour de l'indicateur
+            if (indicator) {
+                indicator.innerText = `${currentSlide} / ${totalSlides}`;
+            }
+
+            // Gestion de l'opacité du logo fixe (masqué sur la slide 1)
+            if (fixedLogo) {
+                if (currentSlide > 1) { 
+                    fixedLogo.style.opacity = '1'; 
+                } else { 
+                    fixedLogo.style.opacity = '0'; 
+                }
+            }
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; updateUI(); } }
+        function prevSlide() { if (currentSlide > 1) { currentSlide--; updateUI(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Initialisation
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
